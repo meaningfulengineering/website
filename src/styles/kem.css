@@ -74,6 +74,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+figure {
+  margin: 0;
+}
+
 /* Focus & Skip Link */
 :focus-visible {
   outline: 2.5px solid var(--kem-copper);
@@ -545,6 +549,7 @@ pre code {
 
 /* Architectural Plate / Diagram Container */
 .kem-plate {
+  margin: 0;
   background: var(--kem-card);
   border: 1px solid var(--kem-rule-strong);
   border-radius: var(--radius-md);
@@ -758,12 +763,6 @@ pre code {
   margin-top: 3px;
 }
 
-@media (max-width: 640px) {
-  .kem-inspector {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .hero-split > *,
 .grid-2 > *,
 .grid-3 > *,
@@ -771,6 +770,30 @@ pre code {
 .kem-plate {
   min-width: 0;
   max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .kem-plate {
+    margin-inline: -12px;
+    width: calc(100% + 24px);
+    max-width: none;
+    border-radius: 6px;
+  }
+  .kem-plate-head {
+    padding: 9px 12px;
+    gap: 4px 12px;
+  }
+  .kem-stage-canvas {
+    padding: 6px;
+  }
+  .kem-controls {
+    padding: 9px 12px;
+    gap: 8px 10px;
+  }
+  .kem-inspector {
+    padding: 10px 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Grids & Cards */
