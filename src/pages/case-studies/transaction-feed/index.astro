@@ -156,8 +156,7 @@ const description =
 
       <div class="kem-tabpanel" role="tabpanel" id="art-panel-flange" aria-labelledby="art-tab-flange" tabindex="0" data-art-panel="flange" hidden>
         <p style="margin:0 0 10px;"><span class="kem-badge kem-badge--inferred">ILLUSTRATIVE RFC 0005 CONTRACT EXCERPT · NON-NORMATIVE SUMMARY</span></p>
-        <pre><code>---
-spec: openflange.org/flow/v0.1
+        <pre><code>spec: openflange.org/flow/v0.1
 id: banking-transaction-feed-current
 mode: declared
 systems:
@@ -166,25 +165,28 @@ systems:
     outputs:
       events:
         kind: records
-        schema: {'{'} format: modelspec, ref: "./model/transaction-record.modelspec.hcl#TransactionRecord" {'}'}
+        schema: {'{'} format: modelspec, ref: "modelspec:///banking.TransactionRecord" {'}'}
         meanings:
-          - ref: "meaning://github.com/acme/banking-semantics/billable-event"
+          - ref: "meaning://github.com/sneat-co/backstage/banking/billable-event"
         guarantees:
           completeness:
             includeZeroValues: true
   fee-calculator:
-    kind: pipe
+    kind: service
     inputs:
       billable_events:
         kind: records
-        from: transaction-feed-producer.outputs.events
+        schema: {'{'} format: modelspec, ref: "modelspec:///banking.TransactionRecord" {'}'}
         expectations:
           completeness:
             includeZeroValues: true
           businessInvariants:
-            - ref: "specscore://spec/features/transaction-fee-billing#ac:zero-amount-events-billed-and-drift-caught"
-              severity: semantic-critical
----</code></pre>
+            - id: zero-amount-events-billed-and-drift-caught
+              ref: "specscore://github.com/sneat-co/backstage/docs/demonstrations/banking-transaction-feed/spec/features/transaction-fee-billing#ac:zero-amount-events-billed-and-drift-caught"
+flows:
+  - id: producer-to-fee-calculator
+    from: transaction-feed-producer.outputs.events
+    to: fee-calculator.inputs.billable_events</code></pre>
       </div>
 
       <div class="kem-tabpanel" role="tabpanel" id="art-panel-graph" aria-labelledby="art-tab-graph" tabindex="0" data-art-panel="graph" hidden>
