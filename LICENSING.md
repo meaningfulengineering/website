@@ -15,10 +15,12 @@ the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
 
 Full text: [LICENSE-CC-BY](LICENSE-CC-BY). SPDX identifier: `CC-BY-4.0`.
 
-## 2. Source code, schemas, diagrams, and build infrastructure: Apache License 2.0
+## 2. Source code, schemas, technical specs, diagrams, and build infrastructure: Apache License 2.0
 
-Machine-readable artefacts and software source code are licensed under the
-Apache License, Version 2.0:
+Technical specifications, machine-readable artefacts, and software source
+code are licensed under the Apache License, Version 2.0 (carrying its
+standard copyright and patent license terms in Section 3 without bespoke
+legal prose):
 
 - Astro, TypeScript, CSS, and SVG visualization source code (`src/components/`, `src/layouts/`, `src/lib/`, `src/styles/`);
 - Build, validation, and structured-data scripts (`scripts/`, `astro.config.mjs`, `tsconfig.json`);
@@ -27,11 +29,7 @@ Apache License, Version 2.0:
 
 Full text: [LICENSE-APACHE](LICENSE-APACHE). SPDX identifier: `Apache-2.0`.
 
-## 3. Patent Non-Assert Pledge for Open Technical Specifications
-
-Sneat Co. irrevocably promises not to assert any Necessary Claims it owns or controls against any party for implementing the open Meaningful Engineering or OpenFlange technical specifications (`openflange.org/flow/v0.1`, RFC 0005, and companion manifesto schemas). This non-assert pledge terminates automatically as to any party that files a patent infringement claim asserting that an open Meaningful Engineering or OpenFlange implementation infringes its patents.
-
-## 4. Stewardship & Marks
+## 3. Stewardship & Marks
 
 > Founded by Sneat Co. Open to everyone.
 

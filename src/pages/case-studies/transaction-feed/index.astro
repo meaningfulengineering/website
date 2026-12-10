@@ -155,19 +155,36 @@ const description =
       </div>
 
       <div class="kem-tabpanel" role="tabpanel" id="art-panel-flange" aria-labelledby="art-tab-flange" tabindex="0" data-art-panel="flange" hidden>
-        <p style="margin:0 0 10px;"><span class="kem-badge kem-badge--inferred">ILLUSTRATIVE CONTRACT EXCERPT · CONCEPT VIEW</span></p>
+        <p style="margin:0 0 10px;"><span class="kem-badge kem-badge--inferred">ILLUSTRATIVE RFC 0005 CONTRACT EXCERPT · NON-NORMATIVE SUMMARY</span></p>
         <pre><code>---
-spec: openflange.org/pipe/v0.1
-id: tx-feed-producer
-outputs:
-  events:
-    schema: {'{'} format: json-schema, ref: "meaninggraph.io/finance/TransactionEvent/v1" {'}'}
-    guarantees:
-      - id: preserve-lifecycle-cardinality
-        rule: "len(outputs.events) == len(inputs.events)"
-        severity: semantic-critical
----
-# Downstream consumer relies on every emitted lifecycle event for clearing billing.</code></pre>
+spec: openflange.org/flow/v0.1
+id: banking-transaction-feed-current
+mode: declared
+systems:
+  transaction-feed-producer:
+    kind: pipe
+    outputs:
+      events:
+        kind: records
+        schema: {'{'} format: modelspec, ref: "./model/transaction-record.modelspec.hcl#TransactionRecord" {'}'}
+        meanings:
+          - ref: "meaning://github.com/acme/banking-semantics/billable-event"
+        guarantees:
+          completeness:
+            includeZeroValues: true
+  fee-calculator:
+    kind: pipe
+    inputs:
+      billable_events:
+        kind: records
+        from: transaction-feed-producer.outputs.events
+        expectations:
+          completeness:
+            includeZeroValues: true
+          businessInvariants:
+            - ref: "specscore://spec/features/transaction-fee-billing#ac:zero-amount-events-billed-and-drift-caught"
+              severity: semantic-critical
+---</code></pre>
       </div>
 
       <div class="kem-tabpanel" role="tabpanel" id="art-panel-graph" aria-labelledby="art-tab-graph" tabindex="0" data-art-panel="graph" hidden>
@@ -185,7 +202,7 @@ outputs:
       </div>
 
       <div class="kem-tabpanel" role="tabpanel" id="art-panel-rehearse" aria-labelledby="art-tab-rehearse" tabindex="0" data-art-panel="rehearse" hidden>
-        <p style="margin:0 0 10px;"><span class="kem-badge kem-badge--verified">✓ CHECKED-IN DEMO RECEIPT · ACTUAL ARITHMETIC</span></p>
+        <p style="margin:0 0 10px;"><span class="kem-badge kem-badge--inferred">ILLUSTRATIVE COMPOSITE SUMMARY · MATCHES DEMO ARITHMETIC</span></p>
         <pre><code>{'{'}
   "demo": "banking-transaction-feed",
   "baseline": {'{'} "billable_events": 1000, "reporting_principal_eur": "51000.00", "total_fee_eur": "500.00", "schema_passed": "1000/1000" {'}'},
