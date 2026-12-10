@@ -11,14 +11,17 @@ Meaningful Engineering is vendor-neutral and technology-independent. Commercial 
 
 ---
 
-## 2. Manifesto Versioning & Evolution (`v0.1` → `v1.0`)
+## 2. Manifesto Versioning & Concrete Ratification (`v0.1` → `v1.0`)
 
-1. **`v0.1` Draft:** Initial published baseline open for scrutiny and counterexamples.
-2. **Independent Technical Review:** Adversarial review across coherence, prior art, and falsifiability prior to promotion.
-3. **`v0.2` – `v0.9` Public Candidates:** Incorporates community issues, pull requests, and counterexamples with explicit changelogs.
-4. **`v1.0` Stable Release:** Immutable versioned text; substantive changes always increment minor/major versions while preserving prior revisions verbatim.
+Canonical manifesto documents are published in [`github.com/meaningfulengineering/manifestos`](https://github.com/meaningfulengineering/manifestos) (`v0.1` immutable baselines).
 
-No published principle is ever altered silently.
+1. **`v0.1` Draft:** Initial published baseline open for public scrutiny, counterexamples, and review (`>= 14`-day comment window for `v0.x` substantive amendments).
+2. **Independent Technical Review:** Adversarial review across intellectual coherence, prior art, and falsifiability prior to promotion.
+3. **`v0.2` – `v0.9` Public Candidates:** Incorporates community issues, pull requests, and counterexamples with recorded dispositions (`accepted`, `deferred-with-rationale`, or `declined-with-technical-reply`) in `CHANGELOG.md`.
+4. **Ratification Quorum (`v1.0`):** Requires a `>= 30`-day public comment period, editorial sign-off plus `>= 2/3` supermajority of seated voting stewards (when 3+ independent stewards sit), zero unresolved blocking technical contradictions, and preserved dissent logs.
+5. **Conflict-of-Interest Recusal & Stewardship Transition:** Stewards commercially affiliated with Sneat Co. or any sponsoring vendor **must recuse** from tie-breaking on vendor-neutrality or exclusivity questions. Once **`>= 3` independent organizations** maintain conformant open implementations in production, Sneat Co. commits to initiating transition toward a multi-party steward council.
+
+No published version is ever altered silently.
 
 ---
 
@@ -26,7 +29,8 @@ No published principle is ever altered silently.
 
 All substantive feedback, counterexamples, terminology challenges, and competing implementation links are welcomed in the open:
 
-- **Issues & Counterexamples:** [github.com/meaningfulengineering/website/issues](https://github.com/meaningfulengineering/website/issues)
+- **Canonical Manifestos & Amendments:** [github.com/meaningfulengineering/manifestos](https://github.com/meaningfulengineering/manifestos)
+- **Website Issues & Counterexamples:** [github.com/meaningfulengineering/website/issues](https://github.com/meaningfulengineering/website/issues)
 - **Pull Requests & Amendments:** [github.com/meaningfulengineering/website/pulls](https://github.com/meaningfulengineering/website/pulls)
 - **Direct Maintainer Contact:** `hello@meaningfulengineering.org` (fallback `hello@sneat.co`)
 

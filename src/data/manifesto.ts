@@ -89,11 +89,11 @@ export const MANIFESTO_PRINCIPLES: PrincipleSpec[] = [
     axiom:
       'Understanding is an engineering asset. It should accumulate, evolve, remain traceable to evidence and be reusable by humans and machines.',
     explanation:
-      'Modern accelerated workflows routinely discard the system understanding gained during a task once a session ends, forcing every later engineer or agent to re-explore the same ground. Where permitted, compute privately where necessary, compute collectively where possible, and never repeat computation unnecessarily — recognizing reuse as an optimization principle, never a substitute for correctness or verification.',
+      'Modern accelerated workflows routinely discard the system understanding gained during a task once a session ends, forcing every later engineer or AI agent to re-explore the same ground. Treating reusable intelligence as an explicit optimization asset preserves verified insight across sessions, branches, and teams — while keeping recomputation mandatory whenever correctness, freshness, verification, or privacy requires it.',
     tradeOff:
       'Ephemeral exploration carries zero upfront artifact overhead, while cumulative, evidence-backed understanding compounds across sessions and teams — provided stale or unpermitted caches never override freshness, privacy, or security.',
     inPractice:
-      'Capture system knowledge as incremental, versioned, evidence-linked artifacts with explicit dependency digests, provenance, privacy boundaries, and invalidation rules.',
+      'Capture system knowledge as incremental, versioned, evidence-linked artifacts with explicit dependency digests, provenance, privacy boundaries, and invalidation rules. See the companion Collective Computation Principle essay (/collective-computation/) for reuse boundaries.',
   },
   {
     number: '07',
@@ -180,5 +180,33 @@ export const METHODOLOGY_COMPARISON: MethodologyRow[] = [
     strength: 'Keeps humans and AI agents focused on verifiable goals rather than boilerplate.',
     blindSpot: 'Starts once intent is formed, leaving desire discovery and downstream outcomes outside.',
     dddBridge: 'Completes the iterative loop: Desire -> Validation -> Intent -> Build -> Verify -> Outcomes -> Learning.',
+  },
+];
+
+export interface FalsifierCriterion {
+  title: string;
+  condition: string;
+}
+
+export const MANIFESTO_FALSIFIERS: FalsifierCriterion[] = [
+  {
+    title: 'Structural compatibility alone suffices',
+    condition:
+      'If empirical data across evolving multi-consumer systems shows that API schemas, static type checks, and isolated unit tests already prevent silent business-outcome regressions without explicit meaning or flow contracts.',
+  },
+  {
+    title: 'Rediscovery consistently beats cumulative understanding',
+    condition:
+      'If maintaining versioned, evidence-backed semantic artifacts reliably costs more total engineering and verification effort than re-discovering system behaviour from source and telemetry on demand.',
+  },
+  {
+    title: 'Probabilistic inference alone reliably assures outcomes',
+    condition:
+      'If unverified AI synthesis predicts cross-system consequences cleanly enough that deterministic seam contracts and differential checks add negligible defect reduction.',
+  },
+  {
+    title: 'Boundary-proportional comprehension stalls delivery universally',
+    condition:
+      'If explicit semantic alignment cannot stay lightweight enough to maintain or improve net delivery throughput at comparable or lower incident rates.',
   },
 ];

@@ -5,7 +5,7 @@ import KemDiagram from '../../components/KemDiagram.astro';
 import AttributionBand from '../../components/AttributionBand.astro';
 import ManifestoHeroIllustration from '../../components/ManifestoHeroIllustration.astro';
 import ManifestoPrincipleIllustration from '../../components/ManifestoPrincipleIllustration.astro';
-import { MANIFESTO_FOUNDATION, MANIFESTO_PRINCIPLES } from '../../data/manifesto';
+import { MANIFESTO_FOUNDATION, MANIFESTO_PRINCIPLES, MANIFESTO_FALSIFIERS } from '../../data/manifesto';
 
 const description =
   'Read the Meaningful Engineering Manifesto v0.1 draft: seven vendor-neutral principles for understanding, verifying, and evolving complex systems.';
@@ -120,29 +120,52 @@ const description =
     </div>
   </section>
 
+  <section class="band band-card" aria-labelledby="falsifiers-heading">
+    <div class="container">
+      <div style="max-width:72ch;margin-bottom:20px;">
+        <div class="plate-kicker">Section 03 · Falsifiability</div>
+        <h2 id="falsifiers-heading">What Would Show This Manifesto Is Wrong</h2>
+        <p style="margin-top:0.8rem;">
+          A credible engineering philosophy states clear empirical conditions under which its central thesis should be rejected or revised.
+        </p>
+      </div>
+      <div class="grid-2">
+        {MANIFESTO_FALSIFIERS.map((f, idx) => (
+          <article class="card">
+            <h3 class="card-heading" style="font-size:1.25rem;">
+              <span class="card-index">Falsifier 0{idx + 1}</span>
+              <span>{f.title}</span>
+            </h3>
+            <p>{f.condition}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="band band-inset" aria-labelledby="lineage-heading">
     <div class="container grid-2">
       <article class="card">
         <h2 id="lineage-heading" class="card-heading" style="font-size:1.6rem;">
-          <span class="card-index">Section 03 · Intellectual Lineage</span>
+          <span class="card-index">Section 04 · Intellectual Lineage</span>
           <span>Standing on older, tested shoulders</span>
         </h2>
         <p>
-          Meaningful Engineering does not claim to invent verification or semantics from scratch. It synthesizes ideas proved across decades — Bertrand Meyer’s <em>Design by Contract</em>, Domain-Driven Design’s <em>Bounded Contexts</em>, Donald Knuth’s <em>Literate Programming</em>, W3C provenance graphs, and Model-Based Systems Engineering — adapted for an era where autonomous AI agents edit code at scale.
+          Meaningful Engineering does not claim to invent verification or semantics from scratch. It synthesizes ideas proved across decades — Bertrand Meyer’s <em>Design by Contract</em>, Eric Evans’s <em>Domain-Driven Design</em> (2003, <em>Bounded Contexts</em> &amp; <em>Ubiquitous Language</em>), Systems Thinking (Meadows), W3C provenance graphs, and Model-Based Systems Engineering — adapted for an era where autonomous AI agents edit code at scale.
         </p>
         <a class="card-cta" href="/semantic-systems-engineering/">See full prior-art comparison →</a>
       </article>
 
       <article class="card">
         <h2 class="card-heading" style="font-size:1.6rem;">
-          <span class="card-index">Section 04 · Governance &amp; Critique</span>
-          <span>Public v0.1 Review Process</span>
+          <span class="card-index">Section 05 · Governance &amp; Critique</span>
+          <span>Open v0.1 Canonical Process</span>
         </h2>
         <p>
-          This manifesto carries an explicit <strong>v0.1 Draft</strong> label because an engineering discipline cannot mature in private. Per initial governance resolution <code>DEC-04</code>, computational reuse now sits under Principle 06 while Principle 07 focuses exclusively on continuous evidence-backed assurance. Counterexamples, amendments, and competing implementations are openly welcomed via GitHub; v0.1 publishes in English first with localized editions planned next.
+          This manifesto carries an explicit <strong>v0.1 Draft</strong> label because an engineering discipline cannot mature in private. Canonical versioned texts, ratification quorum rules, dissent logs, and the <em>Collective Computation Principle</em> companion essay live in <a href="https://github.com/meaningfulengineering/manifestos" target="_blank" rel="noopener"><code>meaningfulengineering/manifestos</code></a>. English leads v0.1 with localized editions planned next.
         </p>
         <div class="btn-row" style="margin-top:10px;">
-          <a class="card-cta" href="https://github.com/meaningfulengineering/website/issues" target="_blank" rel="noopener">Open issue on GitHub →</a>
+          <a class="card-cta" href="https://github.com/meaningfulengineering/manifestos" target="_blank" rel="noopener">Canonical manifestos repo →</a>
           <a class="card-cta" href="/community/">Community &amp; licensing →</a>
         </div>
       </article>

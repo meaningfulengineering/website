@@ -27,10 +27,14 @@ Apache License, Version 2.0:
 
 Full text: [LICENSE-APACHE](LICENSE-APACHE). SPDX identifier: `Apache-2.0`.
 
-## 3. Stewardship & Marks
+## 3. Patent Non-Assert Pledge for Open Technical Specifications
+
+Sneat Co. irrevocably promises not to assert any Necessary Claims it owns or controls against any party for implementing the open Meaningful Engineering or OpenFlange technical specifications (`openflange.org/flow/v0.1`, RFC 0005, and companion manifesto schemas). This non-assert pledge terminates automatically as to any party that files a patent infringement claim asserting that an open Meaningful Engineering or OpenFlange implementation infringes its patents.
+
+## 4. Stewardship & Marks
 
 > Founded by Sneat Co. Open to everyone.
 
 Neither licence above grants trademark rights over **Meaningful Engineering**,
 **Sneat Co.**, **Sneat Semantics**, or **Sneat Dev**. There is no separate
-independent legal foundation or nonprofit entity at this stage.
+independent legal foundation or nonprofit entity at this stage. See also canonical texts in [`github.com/meaningfulengineering/manifestos`](https://github.com/meaningfulengineering/manifestos).
